@@ -1,0 +1,13 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+dependencies = [
+    "click",
+    "advent_of_code_data",
+]
+
+[project.scripts]
+a = "advent_of_code_2026.__main__:main"
+
+[tool.ruff.lint]
+ignore = ["E741"]
