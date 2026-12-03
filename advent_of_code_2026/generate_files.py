@@ -3,8 +3,8 @@ import os
 from pathlib import Path
 
 template = inspect.cleandoc("""
-    from io import TextIOWrapper
     import os
+    from io import TextIOWrapper
 
 
     def day%d(part: int):

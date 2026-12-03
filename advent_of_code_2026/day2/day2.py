@@ -40,9 +40,9 @@ def distance(old_pos: str, new_pos: str) -> int:
 def part1(f: TextIOWrapper):
     res = 0
     curr_pos = "r"
-    for c in f.read():
-        res += distance(curr_pos, c)
-        curr_pos = c
+    for color in f.read():
+        res += distance(curr_pos, color)
+        curr_pos = color
 
     return res
                 
