@@ -12,34 +12,38 @@ def day4(part: int):
         else:
             return part2(f)
 
-def check_str(s1, s2):
-    for a, b in s1, s2:
-        if a != b:
-            if a != "?" and b != "?":
-                return False
 
-            elif a == "?":
-                pass
+def find_min_instructions(l: str) -> int:
+    k = l.strip()
+    for s in range(1, len(k)):
+        initial_str = ["?"] * s
+        for i in range(0, len(k), s):
+            curr_str = k[i:i+s]
+            for j in range(s):
+                if j < len(curr_str) and initial_str[j] != curr_str[j] and curr_str[j] != "?":
+                        if initial_str[j] == "?":
+                            initial_str[j] = curr_str[j]
 
+                        else:
+                            break
 
-    return True
+            else:
+                continue
+            
+            break
+        else:
+            return s
+    
+    return len(k)
 
 
 def part1(f: TextIOWrapper):
     res = 0
     for l in f:
-        for s in range(1, len(l)):
-            initial_string = "?" * s
-            for i in range(0, len(l)-1, s):
-                if not check_str(initial_string, l[i:i+s]):
-                    break
-
-            else:
-                res += s
+        res += find_min_instructions(l)
 
     return res
                 
 
 def part2(f: TextIOWrapper):
-    res = 0
-    return res
+    return find_min_instructions("".join([l.strip() for l in f]))
