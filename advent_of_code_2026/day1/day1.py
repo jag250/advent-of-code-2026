@@ -21,4 +21,11 @@ def part1(f):
 
 
 def part2(f):
-    return math.prod([t[0] for t in heapq.nsmallest(3, Counter(int(l) for l in f).items(), key=itemgetter(1))])
+    return math.prod(
+        [
+            t[0]
+            for t in heapq.nsmallest(
+                3, Counter(int(l) for l in f).items(), key=itemgetter(1)
+            )
+        ]
+    )

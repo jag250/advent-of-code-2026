@@ -1,5 +1,3 @@
-from typing import Collection
-from collections import Counter
 import os
 from io import TextIOWrapper
 
@@ -10,19 +8,20 @@ def day2(part: int):
     with open(file_path, "r") as f:
         if part == 1:
             return part1(f)
-        
+
         else:
             return part2(f)
 
 
 COLORS = {
-    "r" : 0,
-    "o" : 1, 
-    "y" : 2, 
-    "g" : 3, 
-    "b" : 4, 
-    "v" : 5, 
+    "r": 0,
+    "o": 1,
+    "y": 2,
+    "g": 3,
+    "b": 4,
+    "v": 5,
 }
+
 
 def distance(old_pos: str, new_pos: str) -> int:
     a = COLORS[old_pos]
@@ -34,7 +33,7 @@ def distance(old_pos: str, new_pos: str) -> int:
         return b - a
 
     else:
-        return (b-a)%6
+        return (b - a) % 6
 
 
 def part1(f: TextIOWrapper):
@@ -45,7 +44,7 @@ def part1(f: TextIOWrapper):
         curr_pos = color
 
     return res
-                
+
 
 def part2(f: TextIOWrapper):
     res = 0
@@ -64,6 +63,6 @@ def part2(f: TextIOWrapper):
         if color in unique_colors:
             res += distance(curr_pos, color)
             curr_pos = color
-    
-    res += (total_colors-transitions)*6
+
+    res += (total_colors - transitions) * 6
     return res

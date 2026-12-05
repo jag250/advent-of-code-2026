@@ -19,7 +19,7 @@ def dynamic_import_day(day):
             return dynamic_import_day(day)
         except ImportError as e:
             print(f"Failed to import day {day} even after creating file: {e}")
-            raise e
+            raise
 
 
 @click.command()
